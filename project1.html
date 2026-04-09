@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Heights Society Election 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style9.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- View 1: Login Verification -->
+        <section id="view-login" class="view active-view">
+            <div class="glass-card login-card">
+                <div class="society-logo">
+                    <i class="fa-solid fa-building-user"></i>
+                </div>
+                <h1>Aurora Heights</h1>
+                <h2>Annual Committee Election '26</h2>
+                <p>Please log in using your flat number and secure voting PIN.</p>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="flat-no">Flat Number</label>
+                        <input type="text" id="flat-no" placeholder="e.g. A-402" required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="voter-pin">Voter PIN</label>
+                        <input type="password" id="voter-pin" placeholder="Enter 4-digit PIN" required autocomplete="off">
+                    </div>
+                    <p id="login-error" class="error-msg"></p>
+                    <button type="submit" class="btn btn-primary shiny-btn">
+                        Authenticate & Vote <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <p class="demo-note">* Demo: Use any Flat No and PIN (e.g. 1234) to enter.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- View 2: Voting Ballot -->
+        <section id="view-ballot" class="view">
+            <div class="top-nav">
+                <h2><i class="fa-solid fa-building-user"></i> Aurora Heights</h2>
+                <div class="user-badge" id="logged-in-user">Flat: A-402</div>
+            </div>
+
+            <div class="main-content">
+                <div class="header-text">
+                    <h1>Cast Your Vote</h1>
+                    <p>Select your preferred candidate for the position of <strong>Society Chairman</strong>. You may only vote once.</p>
+                </div>
+
+                <div class="candidates-grid" id="candidates-grid">
+                    <!-- Javascript will inject candidate cards here -->
+                </div>
+                
+                <div class="ballot-actions hidden" id="ballot-actions">
+                    <p>You have selected: <strong id="selected-candidate-name" class="highlight">None</strong></p>
+                    <button id="submit-vote-btn" class="btn btn-success shiny-btn" onclick="submitVote()">
+                        Confirm Vote <i class="fa-solid fa-check-double"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 3: Results Dashboard -->
+        <section id="view-results" class="view">
+            <div class="top-nav">
+                <h2><i class="fa-solid fa-building-user"></i> Aurora Heights</h2>
+                <button class="btn btn-outline" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
+            </div>
+
+            <div class="main-content results-content">
+                <div class="glass-card results-card">
+                    <div class="success-banner" id="success-banner">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3>Vote Cast Successfully!</h3>
+                        <p>Thank you for participating in the society election.</p>
+                    </div>
+
+                    <h1>Live Election Results</h1>
+                    <p>Current standings for Society Chairman.</p>
+                    
+                    <div class="results-list" id="results-list">
+                        <!-- Javascript injects progress bars here -->
+                    </div>
+                    
+                    <div class="total-stats">
+                        <p>Total Votes Cast: <strong id="total-votes-count">0</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Processing Overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="loader-content">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <p>Encrypting & Casting Vote...</p>
+        </div>
+    </div>
+
+    <script src="Script4.js"></script>
+</body>
+</html>
